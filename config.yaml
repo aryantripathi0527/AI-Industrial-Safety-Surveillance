@@ -1,0 +1,40 @@
+camera:
+  source: 0
+  width: 640
+  height: 480
+  fps: 30
+
+model:
+  weights: "yolov8n.pt"
+  ppe_weights: "models/yolov8s-ppe/best.pt"
+  confidence: 0.25
+  iou: 0.45
+  imgsz: 1280
+
+ppe:
+  require_hardhat: true
+  require_vest: true
+  violation_cooldown_sec: 10
+
+zones:
+  enabled: false
+  restricted:
+    - name: "Danger Zone 1"
+      color: [0, 0, 255]
+      points:
+        - [0.6, 0.3]
+        - [0.9, 0.3]
+        - [0.9, 0.8]
+        - [0.6, 0.8]
+
+alerts:
+  sound: true
+  save_snapshots: true
+  snapshot_dir: "results/violations"
+  log_file: "results/safety_log.csv"
+
+display:
+  show_fps: true
+  show_zone_overlay: true
+  show_stats_panel: true
+  fullscreen: false
